@@ -10,7 +10,7 @@ public sealed record DiagramHashTests
     public void Determined()
     {
         Assert.Equal(
-            "EABCFA85D8A59E1A5763D738BE5E8DDEB5091E015F0873D33CF5C36B0E5A48F7",
+            "6CE29DE7DA8AFFE86C9E228D9F9F608B985F20F488A2F5E4AD2413492033BBFA",
             new HexString(
                 new DiagramHash(
                     new Diagram(
@@ -20,11 +20,52 @@ public sealed record DiagramHashTests
                         [
                             new DiagramSeries(
                                 new String("frdtgnhji"),
-                                new String("rdfesnjhiuk")
+                                new String("rdfesnjhiuk"),
+                                new String("#4E79A7")
                             ),
                             new DiagramSeries(
                                 new String("dfvnjkhldfg"),
-                                new String("nfjtrdkhigv")
+                                new String("nfjtrdkhigv"),
+                                new String("#F28E2B")
+                            ),
+                        ]
+                    )
+                )
+            ).TextValue
+        );
+    }
+
+    [Fact]
+    public void SeriesColorAffectsHash()
+    {
+        Assert.NotEqual(
+            new HexString(
+                new DiagramHash(
+                    new Diagram(
+                        new String("edrfbhnju"),
+                        new String("qwskoimj"),
+                        new DiagramType(new String("yguvhf")),
+                        [
+                            new DiagramSeries(
+                                new String("frdtgnhji"),
+                                new String("rdfesnjhiuk"),
+                                new String("#4E79A7")
+                            ),
+                        ]
+                    )
+                )
+            ).TextValue,
+            new HexString(
+                new DiagramHash(
+                    new Diagram(
+                        new String("edrfbhnju"),
+                        new String("qwskoimj"),
+                        new DiagramType(new String("yguvhf")),
+                        [
+                            new DiagramSeries(
+                                new String("frdtgnhji"),
+                                new String("rdfesnjhiuk"),
+                                new String("#F28E2B")
                             ),
                         ]
                     )
@@ -42,10 +83,15 @@ public sealed record DiagramHashTests
                 new String("qwskoimj"),
                 new DiagramType(new String("yguvhf")),
                 [
-                    new DiagramSeries(new String("frdtgnhji"), new String("rdfesnjhiuk")),
+                    new DiagramSeries(
+                        new String("frdtgnhji"),
+                        new String("rdfesnjhiuk"),
+                        new String("#4E79A7")
+                    ),
                     new DiagramSeries(
                         new String("dfvnjkhldfg"),
-                        new String("nfjtrdkhigv")
+                        new String("nfjtrdkhigv"),
+                        new String("#F28E2B")
                     ),
                 ]
             )
@@ -59,7 +105,7 @@ public sealed record DiagramHashTests
         }
 
         Assert.Equal(
-            "EABCFA85D8A59E1A5763D738BE5E8DDEB5091E015F0873D33CF5C36B0E5A48F7",
+            "6CE29DE7DA8AFFE86C9E228D9F9F608B985F20F488A2F5E4AD2413492033BBFA",
             Convert.ToHexString([.. bytes])
         );
     }

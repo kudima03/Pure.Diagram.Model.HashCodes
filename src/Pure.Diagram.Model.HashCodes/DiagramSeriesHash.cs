@@ -40,6 +40,7 @@ public sealed record DiagramSeriesHash : IDeterminedHash
             TypePrefix
                 .Concat(new DeterminedHash(_series.Label))
                 .Concat(new DeterminedHash(_series.Source))
+                .Concat(new DeterminedHash(_series.Color))
         ).GetEnumerator();
     }
 
