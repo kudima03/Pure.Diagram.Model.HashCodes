@@ -6,6 +6,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.2.0.0] — 2026-12-17
+
+### Changed
+- **`DiagramSeriesHash`** now includes the series `Color` (a hex
+  `#RRGGBB` string) after `Source`. Hash values of `DiagramSeriesHash`,
+  and of `DiagramHash` for any diagram with series, differ from earlier
+  versions. This is a breaking change for consumers that persist or
+  compare these hashes.
+- Package now targets `Pure.Diagram.Model.Abstractions`
+  `0.1.0-preview.2.0.0`, where `IDiagramSeries` gained `IString Color`.
+
 ## [0.1.0-preview.1.1.0] — 2026-11-11
 
 ### Added
