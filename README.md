@@ -19,7 +19,7 @@ All types are `sealed record` and implement `IDeterminedHash` (which extends `IE
 |---|---|---|
 | `DiagramHash` | `IDiagram` | Title, Description, Type, Series |
 | `DiagramTypeHash` | `IDiagramType` | Name |
-| `DiagramSeriesHash` | `IDiagramSeries` | Label, Source |
+| `DiagramSeriesHash` | `IDiagramSeries` | Label, Source, Color |
 
 ## Dependencies
 

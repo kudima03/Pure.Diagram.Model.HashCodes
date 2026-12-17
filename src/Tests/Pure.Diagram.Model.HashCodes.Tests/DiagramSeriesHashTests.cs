@@ -10,10 +10,39 @@ public sealed record DiagramSeriesHashTests
     public void Determined()
     {
         Assert.Equal(
-            "FEC51B7F5441114AA64689057000E2CE6109A0662FBE676A61D56A912C7DBEF2",
+            "BDA100BEF1A6D463C4AC1A3AEB53D8989B610109350D40653E615B9BE5F169DB",
             new HexString(
                 new DiagramSeriesHash(
-                    new DiagramSeries(new String("fhbnuiglvj"), new String("dhnjufiblsr"))
+                    new DiagramSeries(
+                        new String("fhbnuiglvj"),
+                        new String("dhnjufiblsr"),
+                        new String("#1A2B3C")
+                    )
+                )
+            ).TextValue
+        );
+    }
+
+    [Fact]
+    public void ColorAffectsHash()
+    {
+        Assert.NotEqual(
+            new HexString(
+                new DiagramSeriesHash(
+                    new DiagramSeries(
+                        new String("fhbnuiglvj"),
+                        new String("dhnjufiblsr"),
+                        new String("#1A2B3C")
+                    )
+                )
+            ).TextValue,
+            new HexString(
+                new DiagramSeriesHash(
+                    new DiagramSeries(
+                        new String("fhbnuiglvj"),
+                        new String("dhnjufiblsr"),
+                        new String("#FF0000")
+                    )
                 )
             ).TextValue
         );
@@ -23,7 +52,11 @@ public sealed record DiagramSeriesHashTests
     public void EnumeratesAsUntyped()
     {
         IEnumerable hash = new DiagramSeriesHash(
-            new DiagramSeries(new String("fhbnuiglvj"), new String("dhnjufiblsr"))
+            new DiagramSeries(
+                new String("fhbnuiglvj"),
+                new String("dhnjufiblsr"),
+                new String("#1A2B3C")
+            )
         );
 
         ICollection<byte> bytes = [with(32)];
@@ -34,7 +67,7 @@ public sealed record DiagramSeriesHashTests
         }
 
         Assert.Equal(
-            "FEC51B7F5441114AA64689057000E2CE6109A0662FBE676A61D56A912C7DBEF2",
+            "BDA100BEF1A6D463C4AC1A3AEB53D8989B610109350D40653E615B9BE5F169DB",
             Convert.ToHexString([.. bytes])
         );
     }
