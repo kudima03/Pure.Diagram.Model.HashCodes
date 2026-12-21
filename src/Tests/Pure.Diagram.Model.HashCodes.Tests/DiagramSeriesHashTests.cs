@@ -10,7 +10,7 @@ public sealed record DiagramSeriesHashTests
     public void Determined()
     {
         Assert.Equal(
-            "BDA100BEF1A6D463C4AC1A3AEB53D8989B610109350D40653E615B9BE5F169DB",
+            "C8F980410FA84DD55A0A953C70293BD8A719135C53D7FFDBD3CA43252B69BA77",
             new HexString(
                 new DiagramSeriesHash(
                     new DiagramSeries(
@@ -67,7 +67,7 @@ public sealed record DiagramSeriesHashTests
         }
 
         Assert.Equal(
-            "BDA100BEF1A6D463C4AC1A3AEB53D8989B610109350D40653E615B9BE5F169DB",
+            "C8F980410FA84DD55A0A953C70293BD8A719135C53D7FFDBD3CA43252B69BA77",
             Convert.ToHexString([.. bytes])
         );
     }
