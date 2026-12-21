@@ -10,7 +10,7 @@ public sealed record DiagramHashTests
     public void Determined()
     {
         Assert.Equal(
-            "6CE29DE7DA8AFFE86C9E228D9F9F608B985F20F488A2F5E4AD2413492033BBFA",
+            "F2E26146BA6BF8AE594834CF22EE9A7F72819431EC3506E64E8849E6B1F059E1",
             new HexString(
                 new DiagramHash(
                     new Diagram(
@@ -105,7 +105,7 @@ public sealed record DiagramHashTests
         }
 
         Assert.Equal(
-            "6CE29DE7DA8AFFE86C9E228D9F9F608B985F20F488A2F5E4AD2413492033BBFA",
+            "F2E26146BA6BF8AE594834CF22EE9A7F72819431EC3506E64E8849E6B1F059E1",
             Convert.ToHexString([.. bytes])
         );
     }

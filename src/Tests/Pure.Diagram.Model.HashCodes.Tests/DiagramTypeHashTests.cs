@@ -10,7 +10,7 @@ public sealed record DiagramTypeHashTests
     public void Determined()
     {
         Assert.Equal(
-            "13F998DAFC13DB7D27934C7CD84517DB4B7D1C0500E0891AE547A3E36BC70964",
+            "BA5EAC2E04CB53F7B7BA26B44FBE28E4FDE6976D6B1F1947D4B70BB180062FD8",
             new HexString(
                 new DiagramTypeHash(new DiagramType(new String("fhbnuiglvj")))
             ).TextValue
@@ -30,7 +30,7 @@ public sealed record DiagramTypeHashTests
         }
 
         Assert.Equal(
-            "13F998DAFC13DB7D27934C7CD84517DB4B7D1C0500E0891AE547A3E36BC70964",
+            "BA5EAC2E04CB53F7B7BA26B44FBE28E4FDE6976D6B1F1947D4B70BB180062FD8",
             Convert.ToHexString([.. bytes])
         );
     }
